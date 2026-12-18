@@ -1,4 +1,4 @@
-ARG BASE=18-3.6
+ARG BASE=19-3.7
 
 FROM docker.io/postgis/postgis:${BASE}
 
@@ -14,7 +14,7 @@ LABEL maintainer="op3" \
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends wget ca-certificates && \
-    wget https://github.com/tensorchord/VectorChord/releases/download/${VCHORD}/postgresql-${PG_MAJOR}-vchord_${VCHORD}-1_$(dpkg --print-architecture).deb -P /tmp && \
+    wget https://github.com/pgsty/vchord/releases/download/${VCHORD}/postgresql-${PG_MAJOR}-vchord_${VCHORD}-1_$(dpkg --print-architecture).deb -P /tmp && \
     apt-get install -y postgresql-${PG_MAJOR}-pgvector=${PGVECTOR}-* && \
     apt-get install -y /tmp/postgresql-${PG_MAJOR}-vchord_${VCHORD}-1_$(dpkg --print-architecture).deb && \
     apt-get remove -y wget ca-certificates && \
